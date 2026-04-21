@@ -1,0 +1,101 @@
+:root {
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-primaria: #007bff; 
+    --cor-detalhe: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(var(--cor-detalhe) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--cor-detalhe) 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow-x: hidden;
+}
+
+.tela { 
+    display: none; 
+    width: 100%; 
+    min-height: 100vh; 
+    padding: 20px; 
+    box-sizing: border-box; 
+    position: relative; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.ativa { display: flex; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.btn-voltar-composto {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: transparent;
+    border: none;
+    color: var(--cor-primaria);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    transition: 0.3s;
+}
+.btn-voltar-composto .titulo-v { font-size: 1.2rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+.btn-voltar-composto .subtitulo-v { font-size: 0.7rem; color: white; opacity: 0.7; letter-spacing: 1px; margin-top: 5px; }
+.btn-voltar-composto:hover { transform: scale(1.05); }
+
+.badge-colegio { 
+    display: inline-block;
+    border: 1px solid var(--cor-texto); 
+    border-radius: 50px; 
+    padding: 4px 20px; 
+    font-size: 0.95rem;
+    text-transform: uppercase; 
+    margin-bottom: 20px; 
+    background: transparent; 
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.header-principal { text-align: center; margin-bottom: 40px; width: 100%; }
+.titulo-destaque { font-size: 2.5rem; font-weight: 800; color: var(--cor-primaria); text-transform: uppercase; letter-spacing: 6px; text-shadow: 0 0 15px rgba(0, 123, 255, 0.4); }
+
+.grade-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 800px; }
+.card-opcao { border: 2px solid var(--cor-primaria); border-radius: 15px; padding: 30px; cursor: pointer; transition: 0.3s; background: rgba(0, 123, 255, 0.05); text-align: center; }
+.card-opcao:hover { background: var(--cor-primaria); box-shadow: 0 0 30px var(--cor-primaria); transform: scale(1.05); }
+
+.container-chat { width: 100%; max-width: 850px; background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 25px; border: 1px solid rgba(0, 123, 255, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.texto-ia { text-align: justify; line-height: 1.7; background: rgba(255, 255, 255, 0.07); padding: 25px; border-radius: 10px; border-left: 6px solid var(--cor-primaria); font-size: 1.05rem; margin-bottom: 10px; min-height: 120px; }
+
+.area-pergunta { display: flex; gap: 10px; margin-top: 20px; }
+input[type="text"] { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--cor-primaria); border-radius: 5px; padding: 12px; color: white; outline: none; font-size: 1rem; }
+
+.btn-enviar { background: var(--cor-primaria); color: white; border: none; padding: 0 25px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.btn-nova-pergunta { background: transparent; color: #aaa; border: 1px solid #555; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; margin-top: 10px; transition: 0.3s; display: none; }
+.btn-nova-pergunta:hover { color: white; border-color: white; }
+
+.layout-sorteio { display: flex; align-items: center; gap: 40px; width: 100%; justify-content: center; }
+.barra-lateral { width: 12px; height: 400px; background-color: var(--cor-primaria); box-shadow: 0 0 15px var(--cor-primaria); flex-shrink: 0; }
+.number-box { font-size: 15rem; font-weight: 900; line-height: 0.9; margin: 20px 0; text-shadow: 0 0 30px rgba(255, 255, 255, 0.1); }
+.status-msg { font-family: 'Courier New', monospace; opacity: 0.6; height: 20px; margin-bottom: 20px; font-size: 0.9rem; }
+.area-botoes { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+.btn-acao { background: transparent; color: var(--cor-primaria); border: 2px solid var(--cor-primaria); padding: 15px 45px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+.btn-acao:hover { background: var(--cor-primaria); color: white; }
+.btn-reiniciar { background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 25px; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; border-radius: 4px; opacity: 0.8; }
+
+@media (max-width: 768px) {
+    .grade-opcoes { grid-template-columns: 1fr; }
+    .layout-sorteio { flex-direction: column; gap: 20px; }
+    .barra-lateral { width: 80%; height: 6px; }
+    .number-box { font-size: 8rem; }
+}

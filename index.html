@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficial - Seminário - IA</title>
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div id="tela-inicial" class="tela ativa"> 
+        <div style="text-align:center"><div class="badge-colegio">Colégio Plano</div></div>
+        <div class="header-principal">
+            <h1>I Seminário de Informática</h1>
+            <div class="titulo-destaque">Inteligência Artificial</div>
+        </div>
+        <div class="grade-opcoes">
+            <div class="card-opcao" onclick="irPara('tela-sobre')">
+                <h2>Assistente "End"</h2>
+                <p>Nosso Assistente de Consulta</p>
+            </div>
+            <div class="card-opcao" onclick="irPara('tela-sorteio')">
+                <h2>Sorteador</h2>
+                <p>Número Sorteado Aleatoriamente</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="tela-sobre" class="tela">
+        <button class="btn-voltar-composto" onclick="irPara('tela-inicial')">
+            <span class="titulo-v">=VOLTAR=</span>
+            <span class="subtitulo-v">Tela Inicial</span>
+        </button>
+        <div style="text-align:center"><div class="badge-colegio">End - Sistema de Consulta</div></div>
+        <div class="container-chat">
+            <div class="texto-ia" id="campo-texto">
+                Olá! Sou o assistente <strong>End</strong>. Para iniciarmos, digite uma <strong>palavra-chave</strong> ou uma <strong>pergunta breve</strong> sobre os temas do nosso seminário.
+            </div>
+            <div id="campo-fontes" style="font-size: 0.75rem; opacity: 0.5; margin-bottom: 5px; min-height: 15px;"></div>
+            <button id="btn-reset" class="btn-nova-pergunta" onclick="resetarEnd()">+ Nova Pergunta</button>
+            <div class="area-pergunta" id="input-container">
+                <input type="text" id="input-pergunta" placeholder="Ex: O que é IA?, alucinação, comando..." onkeypress="verificarEnter(event)">
+                <button class="btn-enviar" onclick="processarPergunta()">ENVIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tela-sorteio" class="tela">
+        <button class="btn-voltar-composto" onclick="irPara('tela-inicial')">
+            <span class="titulo-v">=VOLTAR=</span>
+            <span class="subtitulo-v">Tela Inicial</span>
+        </button>
+        <div class="layout-sorteio">
+            <div class="barra-lateral"></div>
+            <div style="text-align: center;">
+                <div class="badge-colegio">Colégio Plano</div>
+                <h1 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin: 0; opacity: 0.8;">I Seminário de Informática</h1>
+                <div style="font-size: 1.6rem; font-weight: 800; color: var(--cor-primaria); text-transform: uppercase; letter-spacing: 4px;">Homem + Máquina</div>
+                <div class="number-box" id="display">000</div>
+                <div class="status-msg" id="status-msg">Todos com o número em mãos</div>
+                <div class="area-botoes">
+                    <button class="btn-acao" onclick="sortear()">Iniciar Sorteio</button>
+                    <button class="btn-reiniciar" onclick="reiniciarSorteio()">Reiniciar</button>
+                </div>
+            </div>
+            <div class="barra-lateral"></div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
